@@ -16,3 +16,4 @@ Random 模式在每次初始化時都會改變所有物件 (Player、Pit、Goal�
 - **訓練技巧 (Training Tips)**：
   - **Gradient Clipping (梯度裁剪)**：在 Lightning 的 Trainer 中加入了 `gradient_clip_val=1.0`。當使用巨大的目標差異來更新權重時，這能防止梯度爆炸 (Exploding Gradients) 的發生。
   - **Learning Rate Scheduler (學習率排程器)**：使用了 `torch.optim.lr_scheduler.StepLR`，讓學習率隨著訓練的進度逐漸衰減。這允許模型在初期邁出較大的步伐來探索損失地景，而在後期以更精細的更新來達到完美收斂。
+  - **Reward Shaping (獎勵塑形)**：實作了針對撞牆的自訂懲罰。若代理人撞牆 (`validateMove == 1`)，則會給予額外的 `-5` 獎勵懲罰，這有助於加速收斂並防止無效的重複探索。

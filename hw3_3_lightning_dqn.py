@@ -77,10 +77,15 @@ class LitDQN(pl.LightningModule):
             action_idx = np.argmax(qval_)
             
         action = self.action_set[action_idx]
+        
+        # Training Tip: Reward Shaping (penalize hitting walls)
+        move_pos = [(-1,0),(1,0),(0,-1),(0,1)]
+        hit_wall = self.game.validateMove('Player', move_pos[action_idx]) == 1
+        
         self.game.makeMove(action)
         
         next_state = self.get_state()
-        reward = self.game.reward()
+        reward = -5 if hit_wall else self.game.reward()
         done = True if reward > 0 else False
         
         # Store experience

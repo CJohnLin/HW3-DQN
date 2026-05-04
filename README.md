@@ -24,6 +24,7 @@ Gridworld 支援 3 種模式：
 將 DQN 架構改寫為 PyTorch Lightning Module，並加入進階的訓練技巧，以在完全 `random` 的 Gridworld 環境中進行泛化學習。
 - 實作了 **Gradient Clipping (梯度裁剪)** (透過 Trainer 設定 `gradient_clip_val=1.0`)。
 - 實作了 **Learning Rate Scheduling (學習率排程器)** (`StepLR`)。
+- 實作了 **Reward Shaping (獎勵塑形)** (若撞牆給予額外的 `-5` 懲罰以加快收斂)。
 - **執行方式**：`python hw3_3_lightning_dqn.py`
 - 輸出訓練日誌、測試勝率，並自動儲存損失圖表為 `hw3_3_loss.png`。
 
